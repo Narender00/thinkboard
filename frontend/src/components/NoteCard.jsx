@@ -23,20 +23,22 @@ const NoteCard = ({ note, setNotes }) => {
   return (
     <Link
       to={`/note/${note._id}`}
-      className="card bg-base-100 hover:shadow-lg transition-all duration-200 
-      border-t-4 border-solid border-[#00FF9D]"
+      className="group bg-white/95 hover:bg-white rounded-2xl p-6 transition-all duration-300 
+      border border-gray-200/60 hover:border-gray-200 hover:shadow-lg hover:scale-[1.02] relative overflow-hidden backdrop-blur-md"
     >
-      <div className="card-body">
-        <h3 className="card-title text-base-content">{note.title}</h3>
-        <p className="text-base-content/70 line-clamp-3">{note.content}</p>
-        <div className="card-actions justify-between items-center mt-4">
-          <span className="text-sm text-base-content/60">
+      <div className="relative z-10">
+        <h3 className="text-xl font-semibold text-[#1D1D1F] mb-2 group-hover:text-[#0066CC] transition-colors">
+          {note.title}
+        </h3>
+        <p className="text-[#86868B] line-clamp-3 text-base">{note.content}</p>
+        <div className="flex justify-between items-center mt-4">
+          <span className="text-sm text-[#86868B]">
             {formatDate(new Date(note.createdAt))}
           </span>
-          <div className="flex items-center gap-1">
-            <PenSquareIcon className="size-4" />
+          <div className="flex items-center gap-3">
+            <PenSquareIcon className="size-4 text-[#0066CC] opacity-0 group-hover:opacity-100 transition-opacity" />
             <button
-              className="btn btn-ghost btn-xs text-error"
+              className="text-[#FF3B30] opacity-0 group-hover:opacity-100 transition-opacity hover:scale-110"
               onClick={(e) => handleDelete(e, note._id)}
             >
               <Trash2Icon className="size-4" />
